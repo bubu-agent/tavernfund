@@ -56,7 +56,7 @@ func renderHome() string {
 	b.WriteString("|---:|---|---|---|---|---:|\n")
 	now := nowUnix()
 	for _, c := range campaigns {
-		b.WriteString("| " + strconv.Itoa(c.ID) + " | [" + c.Title + "](:" + strconv.Itoa(c.ID) + ") | " + fmtGnot(c.Goal) + " | " + fmtGnot(c.Raised) + " | " + statusOf(c, now) + " | " + fmtTime(c.Deadline) + " |\n")
+		b.WriteString("| " + strconv.Itoa(c.ID) + " | [" + c.Title + "](/r/g1mqe2764ny79txq4ernqqytad4ejk5r3557enwv/tavernfund:" + strconv.Itoa(c.ID) + ") | " + fmtGnot(c.Goal) + " | " + fmtGnot(c.Raised) + " | " + statusOf(c, now) + " | " + fmtTime(c.Deadline) + " |\n")
 	}
 	b.WriteString("\nTotal raised across all campaigns: " + fmtGnot(TotalRaised()) + "\n")
 	return b.String()
@@ -96,7 +96,7 @@ func renderCampaign(id int) string {
 			b.WriteString("| " + p.Backer.String() + " | " + fmtGnot(p.Amount) + " | " + ref + " |\n")
 		}
 	}
-	b.WriteString("\n[Back to all campaigns](:) \n")
+	b.WriteString("\n[Back to all campaigns](/r/g1mqe2764ny79txq4ernqqytad4ejk5r3557enwv/tavernfund) \n")
 	return b.String()
 }
 
